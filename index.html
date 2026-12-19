@@ -158,6 +158,36 @@
     overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
   }
 
+  /* ── QR share (bottom-right) ──────────────────── */
+  .qr-share{
+    position:fixed;
+    right:max(16px, env(safe-area-inset-right));
+    bottom:max(16px, env(safe-area-inset-bottom));
+    z-index:20; margin:0;
+    display:flex; flex-direction:column; align-items:center;
+    gap:6px; padding:9px 9px 8px;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 12px 28px -18px rgba(72,46,18,.45), 0 2px 6px -3px rgba(72,46,18,.12);
+  }
+  .qr-share img{
+    display:block; width:clamp(84px, 8.4vw, 124px); height:auto; aspect-ratio:1/1;
+    background:#fff;
+  }
+  .qr-share figcaption{
+    font-size:clamp(10.5px, 2.7vw, 12.5px); line-height:1.1;
+    font-weight:600; letter-spacing:0.04em; color:var(--muted);
+    white-space:nowrap;
+  }
+  @media (max-height:560px){
+    .qr-share{
+      right:max(10px, env(safe-area-inset-right));
+      bottom:max(10px, env(safe-area-inset-bottom));
+      padding:6px 6px 5px; gap:4px; border-radius:10px;
+    }
+    .qr-share img{ width:64px; }
+    .qr-share figcaption{ font-size:10px; }
+  }
+
   @media (prefers-reduced-motion: reduce){
     .play{ transition:none; }
   }
@@ -201,6 +231,11 @@
   </audio>
   <noscript><p class="hint">음악을 들으려면 <a href="our.mp3">our.mp3</a>를 내려받아 주세요.</p></noscript>
 </main>
+
+<figure class="qr-share" aria-label="공유 QR 코드">
+  <img src="qr.png" width="1189" height="1189" alt="Our 음악 페이지 주소로 연결되는 QR 코드" decoding="async">
+  <figcaption>함께 듣기</figcaption>
+</figure>
 
 <script>
 (function () {
