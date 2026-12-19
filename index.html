@@ -148,7 +148,12 @@
     if (audio.paused || audio.ended) { play(); } else { audio.pause(); }
   });
   audio.addEventListener('play', function(){ hint.textContent = '지금 재생 중'; render(); });
-  audio.addEventListener('pause', function(){ render(); });
+  audio.addEventListener('pause', function(){
+    if (!audio.ended) {
+      hint.textContent = audio.currentTime > 0 ? '일시정지됐어요 — 버튼을 누르면 이어서 재생돼요' : '버튼을 누르면 바로 재생돼요';
+    }
+    render();
+  });
   audio.addEventListener('ended', function(){ hint.textContent = '처음부터 다시 들을 수 있어요'; render(); });
 
   // Optional: try autoplay on open; if blocked, the single tap button handles it.
